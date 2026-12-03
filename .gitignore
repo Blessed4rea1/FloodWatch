@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# FloodWatch generated datasets
+data/processed/historical_readings.csv
+data/processed/supervised_dataset.csv
+
+# FloodWatch trained models
+data/processed/*.keras
+data/processed/*.joblib
+
+# FloodWatch generated prediction files
+data/processed/*_predictions.csv

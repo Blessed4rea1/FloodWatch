@@ -78,6 +78,47 @@ streamlit run src/floodwatch/dashboard.py
 $env:PYTHONPATH = "src"
 python -m pytest -v
 ```
+## Machine Learning & Model Evaluation
+
+FloodWatch includes two machine-learning approaches for forecasting water levels one hour ahead:
+
+- **Random Forest Regressor** — a tree-based regression model.
+- **LSTM Neural Network** — a recurrent neural network designed for time-series data.
+
+Both models are evaluated against a persistence baseline, which assumes the future water level remains equal to the latest observed level.
+
+### Model Performance
+
+The following results were obtained using a chronological test split with 1,998 matched test samples.
+
+| Model | MAE (m) | RMSE (m) | R² |
+|---|---:|---:|---:|
+| Random Forest | 0.010624 | 0.015203 | 0.973889 |
+| LSTM | 0.010759 | 0.015148 | 0.974080 |
+| Persistence Baseline | 0.013810 | 0.019488 | 0.957096 |
+
+![FloodWatch model performance comparison](docs/images/model_performance_comparison.png)
+
+### Actual vs Predicted Water Levels
+
+The chart below compares observed water levels with predictions from both machine-learning models and the persistence baseline.
+
+![FloodWatch prediction comparison](docs/images/model_prediction_comparison.png)
+
+### Experimental Limitations
+
+- The historical dataset is synthetically generated and does not represent validated real-world hydrological measurements.
+- The models have not been validated for operational flood warnings.
+- Future rainfall observations are not available to the forecasting models.
+- Performance metrics represent experiments on controlled synthetic data, not real-world forecasting accuracy.
+
+## Project Status
+
+Currently under active development. The project includes a flood-monitoring prototype, automated testing, continuous integration, synthetic historical data generation, machine-learning forecasting, and model evaluation.
+
+## Important Disclaimer
+
+FloodWatch is an educational and experimental project. Its simulated readings, thresholds, and model predictions must not be used as a substitute for official flood warnings, emergency services, or validated hydrological systems.
 
 ## Project Status
 
