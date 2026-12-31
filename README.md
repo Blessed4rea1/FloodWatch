@@ -170,7 +170,7 @@ Both models are evaluated against a persistence baseline, which assumes that the
 
 The following results were obtained using a chronological test split with 1,998 matched test samples.
 
-| Model | MAE (m) | RMSE (m) | RÂ² |
+| Model | MAE (m) | RMSE (m) | R² |
 |---|---:|---:|---:|
 | Random Forest | 0.010624 | 0.015203 | 0.973889 |
 | LSTM | 0.010759 | 0.015148 | 0.974080 |
